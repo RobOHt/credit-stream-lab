@@ -52,9 +52,11 @@ export const App: React.FC = () => {
           onClick={() => setTab('network')}
           data-testid="tab-network"
         >
-          <Cpu size={16} />
-          <span>1. NetworkIDBD &amp; NoisyMNIST</span>
-          <span className="tab-pill">Figs. 6–8 + Sparsity</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <Cpu size={15} />
+            <span>1. NetworkIDBD &amp; NoisyMNIST</span>
+          </span>
+          <span className="tab-pill">Figs. 6–8 + Event-Driven Sparsity</span>
         </button>
 
         <button
@@ -65,9 +67,11 @@ export const App: React.FC = () => {
           onClick={() => setTab('linear')}
           data-testid="tab-linear"
         >
-          <Activity size={16} />
-          <span>2. 4,096-Feature Linear Stream</span>
-          <span className="tab-pill">Figs. 1–5 + Drift</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <Activity size={15} />
+            <span>2. 4,096-Feature Linear Stream</span>
+          </span>
+          <span className="tab-pill">Figs. 1–5 + Big World Drift</span>
         </button>
 
         <button
@@ -78,9 +82,11 @@ export const App: React.FC = () => {
           onClick={() => setTab('swifttd')}
           data-testid="tab-swifttd"
         >
-          <GitCompare size={16} />
-          <span>3. SwiftTD Issue #2 Reproducer</span>
-          <span className="tab-pill">C++ Lag-2 Patch</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <GitCompare size={15} />
+            <span>3. SwiftTD Issue #2 Reproducer</span>
+          </span>
+          <span className="tab-pill">C++ Lag-2 Patch &amp; Proof</span>
         </button>
 
         <button
@@ -91,9 +97,11 @@ export const App: React.FC = () => {
           onClick={() => setTab('benchmarks')}
           data-testid="tab-benchmarks"
         >
-          <FileSpreadsheet size={16} />
-          <span>4. Equations &amp; 5-Seed Benchmarks</span>
-          <span className="tab-pill">Verified Data</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <FileSpreadsheet size={15} />
+            <span>4. Equations &amp; Benchmarks</span>
+          </span>
+          <span className="tab-pill">5-Seed Verified Data</span>
         </button>
       </nav>
 

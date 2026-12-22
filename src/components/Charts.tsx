@@ -277,14 +277,14 @@ export const Axon3DCanvas: React.FC<AxonCanvasProps> = ({
 
     // 2. Input -> Hidden strong edges (|w| > 0.0002)
     const activeHiddenSet = new Set<number>();
-    ctx.lineWidth = 0.75;
+    ctx.lineWidth = 0.65;
     for (const e of edges) {
       const ix = -1 + ((e.inCol + 0.5) / gridSize) * 2;
       const iz = -1 + ((e.inRow + 0.5) / gridSize) * 2;
       const [hx, hz] = hiddenCoord(e.hiddenIdx);
       const p0 = project(ix, 0.01, iz);
       const p1 = project(hx, 0.68, hz);
-      ctx.strokeStyle = e.inPatch ? 'rgba(25, 108, 61, 0.42)' : 'rgba(130, 118, 100, 0.36)';
+      ctx.strokeStyle = e.inPatch ? 'rgba(25, 108, 61, 0.48)' : 'rgba(130, 118, 100, 0.34)';
       ctx.beginPath();
       ctx.moveTo(p0[0], p0[1]);
       ctx.lineTo(p1[0], p1[1]);
@@ -335,9 +335,9 @@ export const Axon3DCanvas: React.FC<AxonCanvasProps> = ({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <strong style={{ fontSize: '0.9rem', fontFamily: 'var(--font-serif)' }}>{title}</strong>
-        <span className="kpi-sub">{edges.length} strong input pixels</span>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
+        <strong style={{ fontSize: '0.88rem', fontFamily: 'var(--font-serif)', whiteSpace: 'nowrap' }}>{title}</strong>
+        <span className="kpi-sub" style={{ whiteSpace: 'nowrap' }}>{edges.length} sampled edges</span>
       </div>
       <canvas ref={canvasRef} width={440} height={275} className="canvas-frame" />
       <span style={{ fontSize: '0.78rem', color: 'var(--ink-soft)', textAlign: 'center' }}>{caption}</span>

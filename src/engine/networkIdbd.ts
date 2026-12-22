@@ -745,39 +745,32 @@ export class NetworkIdbdEngine {
     };
   }
 
-  /** Extract deterministic sample of edges with |w| > threshold for 3D Oak Lab axon visualization. */
-  private extractStrongEdges(w1: Float32Array, maxEdges = 520): AxonEdge[] {
+  /**
+   * Unbiased uniform edge sample across all (pixel j, hidden h) pairs for 3D Oak Lab
+   * axon rendering. Checks 4 uniformly spread hidden units per pixel and emits every
+   * individual weight exceeding |w| > threshold (no max_h bias toward low indices).
+   */
+  private extractStrongEdges(w1: Float32Array, maxEdges = 900): AxonEdge[] {
     const G = this.config.gridSize;
     const D = G * G;
     const H = this.config.hiddenUnits;
     const thr = this.config.weightThreshold;
     const candidates: AxonEdge[] = [];
 
-    // Sample deterministically across all inputs (every pixel) and stride across hidden units
-    const hStride = Math.max(1, Math.floor(H / 48));
     for (let j = 0; j < D; j++) {
       const r = (j / G) | 0;
       const c = j - r * G;
       const inPatch = this.isInPatch(r, c);
-      let bestH = -1;
-      let bestAbs = thr;
-      let bestW = 0;
-      for (let h = 0; h < H; h += hStride) {
+      for (let slot = 0; slot < 4; slot++) {
+        const h = (j * 29 + slot * 47 + r * 13) % H;
         const w = w1[h * D + j];
-        const aw = Math.abs(w);
-        if (aw > bestAbs) {
-          bestAbs = aw;
-          bestH = h;
-          bestW = w;
+        if (Math.abs(w) > thr) {
+          candidates.push({ inRow: r, inCol: c, hiddenIdx: h, weight: w, inPatch });
         }
-      }
-      if (bestH >= 0) {
-        candidates.push({ inRow: r, inCol: c, hiddenIdx: bestH, weight: bestW, inPatch });
       }
     }
 
     if (candidates.length <= maxEdges) return candidates;
-    // Uniform stride subsample so spatial distribution is faithfully preserved
     const step = candidates.length / maxEdges;
     const sampled: AxonEdge[] = [];
     for (let i = 0; i < maxEdges; i++) {

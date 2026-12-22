@@ -65,15 +65,15 @@ const HeatmapCanvas: React.FC<HeatmapCanvasProps> = ({
       for (let c = 0; c < gridSize; c++) {
         const raw = values[r * gridSize + c];
         const norm = Math.min(1, raw / Math.max(vmax, 1e-9));
-        if (norm <= 0.005) continue;
+        if (norm <= 0.015) continue;
         if (colorMode === 'binary') {
           ctx.fillStyle = '#f1582b';
         } else if (colorMode === 'orange') {
-          ctx.fillStyle = `rgba(241, 88, 43, ${0.12 + 0.88 * Math.sqrt(norm)})`;
+          ctx.fillStyle = `rgba(241, 88, 43, ${Math.min(1, norm * 0.95)})`;
         } else if (colorMode === 'green') {
-          ctx.fillStyle = `rgba(25, 108, 61, ${0.12 + 0.88 * Math.sqrt(norm)})`;
+          ctx.fillStyle = `rgba(25, 108, 61, ${Math.min(1, norm * 0.95)})`;
         } else {
-          ctx.fillStyle = `rgba(39, 93, 122, ${0.12 + 0.88 * Math.sqrt(norm)})`;
+          ctx.fillStyle = `rgba(39, 93, 122, ${Math.min(1, norm * 0.95)})`;
         }
         ctx.fillRect(c * scale, r * scale, scale, scale);
       }
@@ -115,8 +115,8 @@ export const NetworkLab: React.FC = () => {
   const engineRef = useRef<NetworkIdbdEngine | null>(null);
   if (!engineRef.current) {
     const eng = new NetworkIdbdEngine(DEFAULT_NETWORK_CONFIG);
-    // Warm up cleanly so visitors immediately see non-trivial separation while continuing live
-    for (let i = 0; i < 12; i++) eng.stepMany(350, true);
+    // Pre-warm 10,500 steps so visitors immediately see Oak Lab Figs. 7 & 8 separation
+    for (let i = 0; i < 15; i++) eng.stepMany(700, true);
     engineRef.current = eng;
   }
 
