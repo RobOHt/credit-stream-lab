@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-12-22T02:03:36.976Z",
+  "seeds": [
+    7,
+    19,
+    42,
+    73,
+    101
+  ],
+  "linear4096": {
+    "stepsPerSeed": 25000,
+    "noiseVariance": 5,
+    "sgd": {
+      "rmseMean": 1.299798034584628,
+      "rmseStd": 0.03265143135027088,
+      "distL2Mean": 12.666259475148426,
+      "signalWMean": 0.899491574089272
+    },
+    "adam": {
+      "rmseMean": 1.455968921965538,
+      "rmseStd": 0.03503182046408894,
+      "distL2Mean": 14.317079827820915,
+      "signalWMean": 0.8855428433496477
+    },
+    "idbd": {
+      "rmseMean": 0.3081673373259244,
+      "rmseStd": 0.008586953446890287,
+      "distL2Mean": 3.111779644205394,
+      "signalWMean": 0.8160914325598133,
+      "creditRatioMean": 11.805952945932003
+    },
+    "swiftTd": {
+      "rmseMean": 0.3341664414262554,
+      "rmseStd": 0.009888990464021502,
+      "distL2Mean": 3.37434490498812,
+      "signalWMean": 0.7271892642884609,
+      "creditRatioMean": 8.448539213816055
+    },
+    "sparseSpeedupVsB1Mean": 66.7310361601737,
+    "sparseSpeedupVsReplayB32Mean": 2135.3931571255584
+  },
+  "noisyMnist": {
+    "stepsPerSeed": 15000,
+    "gridSize": 32,
+    "patchSize": 14,
+    "hiddenUnits": 192,
+    "noiseVariance": 5,
+    "sgd": {
+      "rmseMean": 0.2657900555629008,
+      "accMean": 0.7516666666666667,
+      "blankRmsMean": 0.03522972677384222,
+      "patchFracMean": 0.4987032312925169,
+      "borderFracMean": 0.5111828200483093,
+      "ratioMean": 0.9785174529560283
+    },
+    "adam": {
+      "rmseMean": 0.19696697324080667,
+      "accMean": 0.93,
+      "blankRmsMean": 0.114593356544693,
+      "patchFracMean": 0.8181335034013607,
+      "borderFracMean": 0.9963831018518519,
+      "ratioMean": 0.82110531359746
+    },
+    "networkIdbd": {
+      "rmseMean": 0.2239307118606221,
+      "accMean": 0.8433333333333334,
+      "blankRmsMean": 0.006030631852970697,
+      "patchFracMean": 0.06690051020408164,
+      "borderFracMean": 0.01244464573268921,
+      "ratioMean": 5.473583567955343,
+      "alphaRatioMean": 7.410458101438088
+    },
+    "sparseSpeedupVsB1Mean": 96.07317141423671,
+    "sparseSpeedupVsReplayB32Mean": 3074.3414852555748
+  },
+  "swifttdIssue2": {
+    "step3OrigDBeta": 0.0169677734375,
+    "step3PatchedDBeta": -0.008651216390821205,
+    "alternating200": {
+      "finalOrigAlpha": 0.8,
+      "finalPatchedAlpha": 0.00203400397545093,
+      "tailOrigRmse": 0.5063291139270333,
+      "tailPatchedRmse": 0.006186433363760086
+    },
+    "correlatedChain240": {
+      "tailOrigRmse": 0.7277504853326828,
+      "tailPatchedRmse": 0.72752906095011
+    }
+  }
+}
