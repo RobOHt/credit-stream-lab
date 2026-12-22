@@ -334,10 +334,10 @@ export const Axon3DCanvas: React.FC<AxonCanvasProps> = ({
   }, [edges, gridSize, hiddenUnits, patchCol, patchRow, patchSize, w2, accentColor, yawDeg]);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-        <strong style={{ fontSize: '0.88rem', fontFamily: 'var(--font-serif)', whiteSpace: 'nowrap' }}>{title}</strong>
-        <span className="kpi-sub" style={{ whiteSpace: 'nowrap' }}>{edges.length} sampled edges</span>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '4px 8px' }}>
+        <strong style={{ fontSize: '0.88rem', fontFamily: 'var(--font-serif)' }}>{title}</strong>
+        <span className="kpi-sub">{edges.length} sampled edges</span>
       </div>
       <canvas ref={canvasRef} width={440} height={275} className="canvas-frame" />
       <span style={{ fontSize: '0.78rem', color: 'var(--ink-soft)', textAlign: 'center' }}>{caption}</span>
